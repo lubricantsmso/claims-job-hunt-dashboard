@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Claims Job Hunt Dashboard — India · WFH first</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6b7c;--line:#e3e7ed;--pri:#1f4e79;--pri2:#2e75b6;--ok:#1e7b4f;--okbg:#e6f4ec;--warn:#9a6200;--warnbg:#fdf3e1;--bad:#a33;--badbg:#fbeaea;--chip:#eef2f7}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b2129;--ink:#e6ebf1;--mut:#9aa7b6;--line:#2c3440;--pri:#7fb2e5;--pri2:#9cc6f0;--ok:#6cd39c;--okbg:#17301f;--warn:#f0b75a;--warnbg:#332812;--bad:#f08080;--badbg:#3a1d1d;--chip:#242c37}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:22px 28px}
+@media (prefers-color-scheme:dark){header{background:#16324d}}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 18px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:13px 14px;font:inherit;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--pri);border-bottom-color:var(--pri);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:22px 18px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:19px;margin:6px 0 4px}h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.kpi .v{font-size:24px;font-weight:700;color:var(--pri)}.kpi .l{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--chip);font-weight:600;font-size:13px;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+a{color:var(--pri2)}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.wfh{background:var(--okbg);color:var(--ok)}.hyb{background:var(--warnbg);color:var(--warn)}.off{background:var(--chip);color:var(--mut)}.us{background:var(--badbg);color:var(--bad)}
+.fit{font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+input,select,textarea{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.btn{display:inline-block;padding:7px 13px;border-radius:7px;border:1px solid var(--pri);background:var(--pri);color:#fff;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.btn.g{background:transparent;color:var(--pri)}
+.links a{display:inline-block;margin:3px 6px 3px 0;padding:5px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:13px;background:var(--card)}
+.links a:hover{border-color:var(--pri2)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:13.5px;margin:0 0 14px}
+.ok{background:var(--okbg);color:var(--ok)}
+pre.mail{white-space:pre-wrap;font:13.5px/1.55 inherit;font-family:inherit;background:var(--chip);border-radius:8px;padding:12px;margin:8px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:600}
+ol,ul{padding-left:20px}li{margin:3px 0}
+.small{font-size:12.5px;color:var(--mut)}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Insurance Claims Job Hunt Dashboard</h1>
+  <p>For claims specialists with ~5 years of insurance claims experience (P&amp;C / commercial / broker-side, FNOL, quality audits) · India, Mumbai focus · Work-from-home first · Updated 17 Dec 2026</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="sub">Who this is for, what the market pays, and which job titles to search.</p>
+  <div class="grid">
+    <div class="card kpi"><div class="v">~5 yrs</div><div class="l">Profile: insurance claims handling (coverage review, documentation, FNOL, SLA), quality audits, mentoring new joiners, operational reporting</div></div>
+    <div class="card kpi"><div class="v">₹6–9 LPA</div><div class="l">Typical CTC range seen in listings for 4–6 yrs claims roles in India (broker/insurer GCCs pay at the top; BPO and TPA roles lower)</div></div>
+    <div class="card kpi"><div class="v">+20–35%</div><div class="l">Usual hike to ask for on a job change. Quote CTC including bonus, PF and gratuity</div></div>
+    <div class="card kpi"><div class="v">Immediate</div><div class="l">If you can join immediately, say it in every application. Recruiters filling urgent seats shortlist immediate joiners first</div></div>
+  </div>
+
+  <h3>Job titles to search (all match this profile)</h3>
+  <div class="links" id="titleChips"></div>
+
+  <h3>Strategy in one minute</h3>
+  <ol>
+    <li><b>Apply daily in the Search Everywhere tab.</b> Every link is pre-filtered for remote/WFH and the last 7 days. This is how you catch every new opening; no static list can.</li>
+    <li><b>Salary talk:</b> quote current CTC <i>including</i> annual bonus, PF and gratuity, and an expected range 20–35% above it. Skip openings capped below your current CTC unless they are fully WFH and you value that more.</li>
+    <li><b>Go after broker/insurer GCCs in Mumbai first</b> (Gallagher, Aon, WTW, Lockton, Howden, Marsh). They pay best for broker-side claims experience, mostly hybrid (2–3 days office).</li>
+    <li><b>For fully remote</b>, target health-claims, TPA and insurtech roles (Cognizant, XO Health, Plum, Acko, Medi Assist) and US-claims BPO roles (EXL, WNS, Genpact). These often mean night shifts.</li>
+    <li><b>Explain any career gap simply:</b> "Used the time for insurance certification (III Licentiate) and can join immediately." Start the course now so that sentence is true.</li>
+    <li><b>Referrals beat portals.</b> Message 5 former colleagues now at Gallagher/Aon/WTW per week (draft in the Emails tab).</li>
+  </ol>
+</section>
+
+<!-- OPENINGS -->
+<section id="openings">
+  <h2>Current openings found (17 Dec 2026)</h2>
+  <p class="sub">Specific postings found in web searches today. Fit is rated against the profile on the Overview tab. Always open the link and confirm the job is still live before applying.</p>
+  <div class="note">Honest limit: no list can hold <i>every</i> opening, because hundreds are posted and closed every day. Use this table for the strongest leads, and the <b>Search Everywhere</b> tab (one click per portal, WFH filters applied) to cover the rest daily.</div>
+  <div class="bar">
+    <select id="fMode"><option value="">All work modes</option><option>Remote</option><option>Hybrid</option><option>Office</option><option>US-only</option></select>
+    <select id="fFit"><option value="">All fit levels</option><option value="5">★★★★★ only</option><option value="4">★★★★ and up</option></select>
+    <input id="fQ" placeholder="Filter by company / title" size="26">
+    <span class="small" id="oCount"></span>
+  </div>
+  <div class="scroll"><table id="oTable"><thead><tr><th>Fit</th><th>Company · Role</th><th>Location / mode</th><th>Exp · Pay</th><th>Why it fits / notes</th><th>Link</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>Live counts on aggregator pages (click to browse all)</h3>
+  <div class="links">
+    <a href="https://www.foundit.in/search/work-from-home-claims-adjudication-jobs-in-india" target="_blank">foundit: WFH claims adjudication (≈873)</a>
+    <a href="https://www.glassdoor.co.in/Job/claims-remote-jobs-SRCH_KO0,13.htm" target="_blank">Glassdoor: claims remote, India (≈572)</a>
+    <a href="https://www.glassdoor.co.in/Job/health-insurance-claims-jobs-SRCH_KW0,23.htm" target="_blank">Glassdoor: health insurance claims WFH (≈656)</a>
+    <a href="https://in.indeed.com/q-insurance-claims-work-from-home-jobs.html" target="_blank">Indeed: insurance claims WFH</a>
+    <a href="https://in.indeed.com/q-insurance-claims-specialist-l-remote-jobs.html" target="_blank">Indeed: claims specialist, remote</a>
+    <a href="https://www.glassdoor.co.in/Job/mumbai-insurance-claims-jobs-SRCH_IL.0,6_IM1070_KO7,23.htm" target="_blank">Glassdoor: insurance claims, Mumbai</a>
+    <a href="https://www.glassdoor.co.in/Job/mumbai-claims-service-specialist-jobs-SRCH_IL.0,6_IM1070_KO7,32.htm" target="_blank">Glassdoor: claims service specialist, Mumbai</a>
+    <a href="https://in.indeed.com/q-insurance-claims-work-from-home-l-andheri,-mumbai,-maharashtra-jobs.html" target="_blank">Indeed: claims WFH near Andheri</a>
+    <a href="https://himalayas.app/jobs/countries/india/claims-management" target="_blank">Himalayas: remote claims, India</a>
+  </div>
+</section>
+
+<!-- SEARCH EVERYWHERE -->
+<section id="search">
+  <h2>Search Everywhere: don't miss an opening</h2>
+  <p class="sub">Pick a title and a work mode, then open each portal. The links carry the filters (remote/hybrid, last 7 days, 4+ years where the site supports it). Do this once a day, ideally in the morning.</p>
+  <div class="bar">
+    <select id="sTitle"></select>
+    <select id="sMode"><option value="remote">Work from home / Remote</option><option value="hybrid">Hybrid</option><option value="any">Any (Mumbai)</option></select>
+    <button class="btn" id="openAll">Open all portals in tabs</button>
+    <span class="small">(Allow pop-ups for this page if the browser blocks the tabs.)</span>
+  </div>
+  <div class="links" id="portalLinks"></div>
+  <h3>Set alerts once, so new jobs come to the inbox</h3>
+  <ul>
+    <li><b>LinkedIn:</b> run the LinkedIn search above, then turn on "Set alert" (daily). Also set <i>Open to work → Remote, Hybrid</i> visible to recruiters only.</li>
+    <li><b>Naukri:</b> profile headline "Claims Specialist | 5+ yrs | P&amp;C / Commercial Claims | Immediate Joiner"; set preferred work mode WFH + Hybrid; update the profile every 2–3 days (it pushes you up in recruiter search).</li>
+    <li><b>Indeed / foundit / Glassdoor:</b> "Save this search" with email alerts.</li>
+    <li><b>Company sites:</b> Gallagher, Aon, WTW, Marsh, Allianz have "Join talent community / job alert" options (see Companies tab).</li>
+  </ul>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies">
+  <h2>Target companies: careers pages</h2>
+  <p class="sub">Employers that hire claims people with this profile in India. Check their own sites weekly; many roles never reach job boards.</p>
+  <div class="bar"><select id="cCat"><option value="">All categories</option></select><input id="cQ" placeholder="Filter" size="20"></div>
+  <div class="scroll"><table id="cTable"><thead><tr><th>Company</th><th>Type</th><th>Typical work mode</th><th>Why target</th><th>Careers page</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <h2>Skill upgrade &amp; courses</h2>
+  <p class="sub">Ordered by return for a claims professional. Fees are approximate from public pages; confirm on the provider's site before paying.</p>
+  <div class="scroll"><table id="kTable"><thead><tr><th>Priority</th><th>Course</th><th>Provider</th><th>Time · Cost</th><th>Why it helps</th><th>Link</th></tr></thead><tbody></tbody></table></div>
+  <h3>90-day plan</h3>
+  <div class="grid">
+    <div class="card"><b>Days 1–30</b><ul><li>Register for III Licentiate (non-life). Next exam sitting: March 2027; registration opens 5–15 Feb</li><li>Excel: pivots, XLOOKUP, dashboards (free)</li><li>Update Naukri + LinkedIn; apply to 5–8 jobs a day</li></ul></div>
+    <div class="card"><b>Days 31–60</b><ul><li>Power BI basics (free Microsoft Learn path)</li><li>Start Lean Six Sigma Green Belt (online)</li><li>Referral outreach: 5 people a week</li></ul></div>
+    <div class="card"><b>Days 61–90</b><ul><li>Sit the III Licentiate exam (March 2027)</li><li>Finish Six Sigma; add both to resume and LinkedIn</li><li>Optional: CII Certificate in Insurance for UK/London-market roles</li></ul></div>
+  </div>
+</section>
+
+<!-- EMAILS -->
+<section id="emails">
+  <h2>HR email IDs &amp; ready-to-send drafts</h2>
+  <p class="sub">Send from your own email with your resume attached. The "Open in mail" button fills in the address, subject and body; check and edit before sending.</p>
+  <div class="note">These addresses come from the companies' own careers pages or recent job posts. Big firms (Marsh, Gallagher, Aon, WTW, Allianz, Chubb) accept applications only through their portals, so use the portal plus a LinkedIn referral note (draft 3) instead of a cold email there. Never pay any "registration fee" to anyone who replies.</div>
+  <div class="scroll"><table id="eTable"><thead><tr><th>Company</th><th>Email ID</th><th>Source</th><th>Use draft</th><th></th></tr></thead><tbody></tbody></table></div>
+  <h3>Email drafts</h3>
+  <div id="drafts"></div>
+</section>
+
+<!-- TRACKER -->
+<section id="tracker">
+  <h2>Application tracker</h2>
+  <p class="sub">Saved only in this browser (nothing is uploaded). Export to CSV any time.</p>
+  <div class="bar">
+    <input id="tCo" placeholder="Company" size="16"><input id="tRole" placeholder="Role" size="20">
+    <select id="tMode"><option>Remote</option><option>Hybrid</option><option>Office</option></select>
+    <input id="tLink" placeholder="Link" size="18">
+    <button class="btn" id="tAdd">Add</button><button class="btn g" id="tCsv">Export CSV</button>
+  </div>
+  <div class="scroll"><table id="tTable"><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Mode</th><th>Status</th><th>Follow-up due</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="small">Follow-up is due 7 days after applying (use draft 4).</p>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[["overview","Overview"],["openings","Current openings"],["search","Search everywhere"],["companies","Target companies"],["courses","Courses"],["emails","Emails & drafts"],["tracker","Tracker"]];
+$("#nav").innerHTML=TABS.map(([id,n])=>`<button data-t="${id}">${n}</button>`).join("");
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));history.replaceState(null,"","#"+id)}
+$("#nav").onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+show((location.hash||"#overview").slice(1));
+
+const TITLES=["Claims Specialist","Claims Analyst","Senior Claims Analyst","Claims Executive","Claims Processor","Claims Adjudication","Claims Quality Analyst","Claims Auditor","Insurance Operations Specialist","Claims Service Specialist","Health Insurance Claims","Insurance Quality Analyst","Claims Team Lead","Policy Servicing Specialist"];
+$("#titleChips").innerHTML=TITLES.map(t=>`<a href="#search" onclick="$('#sTitle').value='${t}';renderPortals();show('search')">${t}</a>`).join("");
+
+/* ---------- openings ---------- */
+const OPEN=[
+ [5,"Gallagher","Senior Analyst – Claims Specialist","Mumbai (LBS Marg, 400083)","Hybrid","5+ yrs · not stated","Broker-side claims: same work as Marsh. Posted 17 Aug 2026, open till Sep 2027 per careers site. Apply first.","https://jobs.ajg.com/ajg-home/jobs/56077?lang=en-us"],
+ [5,"Marsh McLennan","Analyst / Specialist – Claims Service","Mumbai","Hybrid","₹4.5–7.5 LPA","Core broker claims role family. Push for the top of the band or a Senior title.","https://www.dreamworkhq.com/job/edf98661-2391-40d0-aaae-defaf7f8b980"],
+ [5,"Marsh McLennan","Specialist – Claims Service (other listing)","Mumbai","Hybrid","—","Exact claims-service title. Check it is a fresh requisition.","https://mygwork.com/jobs/marsh-specialist-claims-service-6353398"],
+ [4,"Marsh McLennan","Specialist – Insurance Operations (QA & Internal Audits)","Mumbai","Office","3+ yrs","Uses quality-audit experience. Higher growth path (QA → Team Lead).","https://apna.co/job/mumbai/specialist-insurance-operations-1467267684"],
+ [4,"Marsh (Marsh Risk)","Deputy Manager – Quality Assurance","Mumbai","Hybrid","3+ yrs","Step-up title for people with audit + mentoring experience.","https://www.foundit.in/job/deputy-manager-quality-assurance-marsh-risk-mumbai-46874859"],
+ [4,"Marsh McLennan","Specialist – Insurance Operations","Mumbai","Hybrid","—","Posted 12 Jun 2026; verify still open.","https://www.ziprecruiter.in/jobs/542767328-specialist-insurance-operations-at-in014-marsh-mclennan-india-private-limited"],
+ [4,"Gallagher","Analyst – Risk Analytics (Global Casualty)","Mumbai","Hybrid","₹6–10 LPA","Claims data and loss ratios. Band ₹6–10 LPA. Stronger with Excel/Power BI skills.","https://www.glassdoor.co.in/Job/mumbai-insurance-claims-jobs-SRCH_IL.0,6_IM1070_KO7,23.htm"],
+ [4,"Cognizant","SPE – Claims (Healthcare)","Remote / WFH (Coimbatore roll)","Remote","2–4 yrs · not stated","Fully WFH, night shift, US healthcare payer claims. Indexed ~late Nov 2026.","https://careerstn.com/cognizant-recruitment-2026-spe-claims-hc-remote-work-from-home-coimbatore/"],
+ [4,"XO Health","Claims Analyst","Remote / Bengaluru","Remote","3–5 yrs · ₹5–15 LPA","Remote; wide ₹5–15 LPA band. Health-claims focus.","https://in.indeed.com/q-insurance-claims-specialist-l-remote-jobs.html"],
+ [4,"EXL","Claims Audit","India, remote-friendly","Remote","3–5 yrs","Matches claims quality-audit experience directly.","https://www.glassdoor.co.in/Job/claims-remote-jobs-SRCH_KO0,13.htm"],
+ [3,"Givesurance","Insurance / Claims Specialist","India – Remote","Remote","Prior US insurance / claims preferred","Fully remote; international-client experience helps.","https://www.glassdoor.co.in/Job/claims-remote-jobs-SRCH_KO0,13.htm"],
+ [3,"Plum (insurtech)","Cashless Claims Associate","Work from home","Remote","1+ yr","WFH, but a junior title; pay likely at the lower end. Good WFH fallback.","https://www.jobsgovind.com/2026/09/plum-hiring-cashless-associates.html"],
+ [3,"Kasth Enterprise","Corporate Insurance Claims","India","Office","5+ yrs","Corporate claims handling, close to broker-side experience.","https://www.glassdoor.co.in/Job/claims-processor-jobs-SRCH_KO0,16.htm"],
+ [3,"HealthIndia Insurance TPA","Executive (claims operations)","Mumbai","Office","—","Mumbai TPA; send CV to the recruiter email in the Emails tab.","https://bebee.com/in/jobs/executive-healthindia-insurance-tpa-services-mumbai--t7xk-779784283"],
+ [3,"General insurer (via Michael Page)","Lead – Internal Audit (underwriting, claims)","Mumbai","Office","Senior","Stretch role; worth applying for the claims-audit angle. Likely ₹10 LPA+.","https://www.michaelpage.co.in/job-detail/lead-internal-audit/ref/jn-102026-7134771"],
+ [3,"Marsh McLennan","Lead Specialist – Data Analytics & Insight (Claims)","Mumbai","Hybrid","₹4–6 LPA","Claims data capture/analysis. Listed ₹4–6 LPA is low for 5 yrs; apply only if they can stretch.","https://www.glassdoor.co.in/Job/mumbai-insurance-claims-jobs-SRCH_IL.0,6_IM1070_KO7,23.htm"],
+ [3,"Allianz Services","Senior Associate – Workers' Comp Claims (P&C)","Pune","Office","US shift","P&C claims at senior-associate level; needs relocation or commute.","https://freehire.me/jobs/senior-associate-workers-compensation-claims-p-c-insurance-allianz-services-private-limited-vfag5dy2"],
+ [2,"Genpact","Associate – Insurance – P&C Claims","Noida / Gurugram","Office","—","Relocation needed; listed for completeness.","https://www.glassdoor.co.in/Job/india-claims-associate-jobs-SRCH_IL.0,5_IN115_KO6,22.htm"],
+ [2,"Accenture","Claims Management New Associate (P&C)","Mumbai","Office","0–1 yr","Too junior for 5 yrs experience; listed only so it is not missed.","https://in.talent.com/view?id=610299004379332876"],
+ [1,"ICW Group","Reinsurance Claims Analyst","Remote","US-only","$79K–133K","US residents only. Not applicable from India.","https://himalayas.app/companies/icw-group/jobs/reinsurance-claims-analyst"],
+ [1,"Reflect Health","Reinsurance Claim Analyst","Remote","US-only","$60K–80K","US-only; deadline 13 Dec 2026 has passed.","https://himalayas.app/companies/reflect-health/jobs/reinsurance-claim-analyst-remote"]
+];
+const modeTag=m=>`<span class="tag ${{Remote:"wfh",Hybrid:"hyb",Office:"off","US-only":"us"}[m]}">${m==="Remote"?"WFH / Remote":m}</span>`;
+function renderOpen(){const m=$("#fMode").value,f=+$("#fFit").value||0,q=$("#fQ").value.toLowerCase();
+ const rows=OPEN.filter(o=>(!m||o[4]===m)&&o[0]>=f&&(!q||(o[1]+o[2]).toLowerCase().includes(q))).sort((a,b)=>b[0]-a[0]||(b[4]==="Remote")-(a[4]==="Remote"));
+ $("#oCount").textContent=rows.length+" of "+OPEN.length+" openings";
+ $("#oTable tbody").innerHTML=rows.map(o=>`<tr><td class="fit">${"★".repeat(o[0])}<span style="opacity:.25">${"★".repeat(5-o[0])}</span></td><td><b>${esc(o[1])}</b><br>${esc(o[2])}</td><td>${esc(o[3])}<br>${modeTag(o[4])}</td><td>${esc(o[5])}</td><td>${esc(o[6])}</td><td><a href="${o[7]}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join("")}
+["#fMode","#fFit","#fQ"].forEach(s=>$(s).oninput=renderOpen);renderOpen();
+
+/* ---------- search everywhere ---------- */
+$("#sTitle").innerHTML=TITLES.map(t=>`<option>${t}</option>`).join("");
+function portals(t,mode){const e=encodeURIComponent,slug=t.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+ const R=mode==="remote",H=mode==="hybrid";
+ return [
+  ["LinkedIn (past week)",`https://www.linkedin.com/jobs/search/?keywords=${e(t)}&location=${R?"India":"Mumbai%2C%20Maharashtra%2C%20India"}${R?"&f_WT=2":H?"&f_WT=3":""}&f_TPR=r604800&f_E=3%2C4`],
+  ["Naukri",`https://www.naukri.com/${slug}-jobs${R?"":"-in-mumbai"}?experience=5&jobAge=7${R?"&wfhType=2":H?"&wfhType=3":""}`],
+  ["Indeed",`https://in.indeed.com/jobs?q=${e(t+(R?" work from home":H?" hybrid":""))}&l=${R?"remote":"Mumbai%2C+Maharashtra"}&fromage=7`],
+  ["foundit (Monster)",`https://www.foundit.in/srp/results?query=${e(t)}&locations=${R?"Work%20From%20Home":"Mumbai"}&experienceRanges=4~8`],
+  ["Glassdoor",`https://www.glassdoor.co.in/Job/jobs.htm?sc.keyword=${e(t+(R?" remote":""))}&locId=${R?"115":"2851180"}&locT=${R?"N":"C"}&fromAge=7`],
+  ["Google Jobs (all sites)",`https://www.google.com/search?q=${e(t+" jobs "+(R?"work from home India":H?"hybrid Mumbai":"Mumbai"))}&ibp=htl;jobs`],
+  ["Instahyre",`https://www.instahyre.com/search-jobs/?q=${e(t)}`],
+  ["apna",`https://apna.co/jobs?search=true&text=${e(t)}${R?"&work_from_home=true":""}`],
+  ["Shine",`https://www.shine.com/job-search/${slug}-jobs${R?"-in-work-from-home":"-in-mumbai"}`],
+  ["Hirist / iimjobs",`https://www.iimjobs.com/search/${slug}-jobs`],
+  ["Himalayas (remote)",`https://himalayas.app/jobs/countries/india?q=${e(t)}`],
+  ["Insurance Pond",`https://www.insurancepond.com/jobs/?q=${e(t)}`],
+  ["Cutshort",`https://cutshort.io/jobs?q=${e(t)}`],
+  ["Freshersworld / WorkIndia",`https://www.workindia.in/jobs-in-mumbai/?query=${e(t)}`]
+ ]}
+function renderPortals(){$("#portalLinks").innerHTML=portals($("#sTitle").value,$("#sMode").value).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}
+$("#sTitle").oninput=$("#sMode").oninput=renderPortals;renderPortals();
+$("#openAll").onclick=()=>portals($("#sTitle").value,$("#sMode").value).forEach(([,u])=>window.open(u,"_blank"));
+
+/* ---------- companies ---------- */
+const CO=[
+ ["Gallagher (GSC)","Broker GCC","Hybrid","Biggest claims hiring in Mumbai for broker claims","https://jobs.ajg.com"],
+ ["Aon","Broker","Hybrid","Claims advocacy / commercial risk ops in Mumbai","https://jobs.aon.com"],
+ ["WTW (Willis Towers Watson)","Broker","Hybrid","Claims & placement ops in Mumbai/Thane","https://careers.wtwco.com"],
+ ["Marsh McLennan","Broker","Hybrid","Large claims service teams in Mumbai","https://careers.marshmclennan.com"],
+ ["Lockton","Broker","Hybrid","Global service centre, Mumbai","https://careers.lockton.com"],
+ ["Howden","Broker","Hybrid","Growing India ops","https://www.howdengroup.com/careers"],
+ ["Allianz / Allianz Partners","Insurer GCC","Hybrid","Customer service & claims roles in India","https://careers.allianz.com/global/en/search-results?qcountry=India"],
+ ["Swiss Re","Reinsurer","Hybrid","Claims & ops, Bengaluru/Mumbai","https://www.swissre.com/careers"],
+ ["Munich Re","Reinsurer","Hybrid","Claims/ops in India","https://www.munichre.com/en/careers.html"],
+ ["Chubb","Insurer GCC","Hybrid","Claims ops in Hyderabad/Bengaluru","https://careers.chubb.com"],
+ ["AXA XL","Insurer GCC","Hybrid","Claims analyst roles (Gurugram/Bengaluru)","https://axa.wd3.myworkdayjobs.com/AXA_XL"],
+ ["Zurich","Insurer GCC","Hybrid","Claims ops, Hyderabad","https://www.zurich.com/careers"],
+ ["Crawford & Company","Loss adjuster","Hybrid","Claims handling, Mumbai/Kolkata","https://www.crawco.com/careers"],
+ ["Sedgwick","Claims TPA","Hybrid / Remote","Global claims TPA with India ops","https://www.sedgwick.com/careers"],
+ ["McLarens","Loss adjuster","Office","Commercial claims, Mumbai","https://www.mclarens.com/careers"],
+ ["EXL","Insurance BPO","Remote / Hybrid","Claims audit; often WFH","https://www.exlservice.com/careers"],
+ ["WNS","Insurance BPO","Hybrid","Large P&C claims unit, Mumbai","https://www.wns.com/careers"],
+ ["Genpact","Insurance BPO","Hybrid","P&C claims","https://www.genpact.com/careers"],
+ ["Cognizant","Insurance / health BPO","Remote","Healthcare claims, WFH night shift","https://careers.cognizant.com"],
+ ["Accenture Operations","Insurance BPO","Hybrid","Claims management, Mumbai","https://www.accenture.com/in-en/careers"],
+ ["Capgemini / TCS / Infosys BPM / HCL / Wipro","IT-BPO","Hybrid","Claims processing desks for UK/US insurers","https://www.naukri.com/insurance-claims-jobs-in-mumbai"],
+ ["Optum (UnitedHealth)","US health","Hybrid / Remote","Claims associate/analyst roles","https://careers.unitedhealthgroup.com"],
+ ["Cigna / Evernorth","US health","Hybrid","Claims processing","https://jobs.thecignagroup.com"],
+ ["ICICI Lombard","Indian insurer","Office / Hybrid","Claims (motor/health/commercial), Mumbai HQ","https://www.icicilombard.com/careers"],
+ ["HDFC ERGO","Indian insurer","Office","Claims, Mumbai HQ","https://www.hdfcergo.com/careers"],
+ ["Tata AIG","Indian insurer","Office / Hybrid","Commercial claims, Mumbai","https://www.tataaig.com/careers"],
+ ["Bajaj General (Bajaj Allianz)","Indian insurer","Office","Claims","https://www.bajajgeneralinsurance.com/careers.html"],
+ ["Go Digit","Insurtech insurer","Hybrid","Claims, digital-first","https://www.godigit.com/careers"],
+ ["Acko","Insurtech insurer","Hybrid / Remote","Claims experience roles","https://www.acko.com/careers/"],
+ ["Plum","Insurtech","Remote","Cashless claims WFH","https://www.plumhq.com/careers"],
+ ["Star Health / Niva Bupa / Care Health","Health insurer","Office","Health claims","https://www.naukri.com/health-insurance-claims-jobs-in-mumbai"],
+ ["Medi Assist (incl. Paramount TPA)","TPA","Office / Hybrid","Health claims; Mumbai/Thane presence","https://mediassist.in/careers"],
+ ["Policybazaar","Insurance marketplace","Office / Hybrid","Claims assistance team","https://www.policybazaar.com/careers/"]
+];
+$("#cCat").innerHTML+=[...new Set(CO.map(c=>c[1]))].map(c=>`<option>${c}</option>`).join("");
+function renderCo(){const c=$("#cCat").value,q=$("#cQ").value.toLowerCase();
+ $("#cTable tbody").innerHTML=CO.filter(x=>(!c||x[1]===c)&&(!q||x.join(" ").toLowerCase().includes(q))).map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${modeTag(x[2].startsWith("Remote")?"Remote":x[2].startsWith("Hybrid")?"Hybrid":"Office")} <span class="small">${esc(x[2])}</span></td><td>${esc(x[3])}</td><td><a href="${x[4]}" target="_blank" rel="noopener">Careers ↗</a></td></tr>`).join("")}
+$("#cCat").oninput=$("#cQ").oninput=renderCo;renderCo();
+
+/* ---------- courses ---------- */
+const CR=[
+ ["1 · Must","Licentiate (Non-Life) – incl. IC-36 Health Claims / IC-56 Fire Claims / IC-66 Marine Claims","Insurance Institute of India (III)","3–4 months · ≈₹700 registration + ₹500–1,000 per paper","India's standard insurance qualification; recruiters filter for it. Next sitting March 2027.","https://www.insuranceinstituteofindia.com"],
+ ["1 · Must","Advanced Excel + Power BI (PL-300 path)","Microsoft Learn (free) / Coursera","4–6 weeks · free (exam ≈ $165 optional)","Turns 'reporting' on a resume into something concrete and unlock analyst roles.","https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"],
+ ["2 · High","Lean Six Sigma Green Belt","EY, KPMG, TÜV SÜD, Invensis, GreyCampus","4–8 weeks · ≈₹10,000–40,000","Fits QA and process-improvement work; needed for QA lead roles.","https://www.tuvsud.com/en-in/store/academy-in/sectors/business-excellence/0038-lean-six-sigma-green-belt-training"],
+ ["2 · High","Associateship (AIII) – after Licentiate","Insurance Institute of India","12–18 months","Moves you into Assistant Manager / Team Lead pay bands.","https://www.insuranceinstituteofindia.com"],
+ ["2 · High","Certified Insurance Anti-Fraud Professional (CIAFP)","Insurance Institute of India","Self-paced · ≈₹4,900 + tax","Claims investigation/fraud desks pay a premium.","https://www.insuranceinstituteofindia.com/certificate"],
+ ["3 · Useful","Advanced Certificate in Health Insurance","Insurance Institute of India","Self-paced · ≈₹5,900 incl. GST","Most WFH claims roles in India are health claims.","https://www.insuranceinstituteofindia.com/certificate"],
+ ["3 · Useful","CII Certificate in Insurance (Cert CII)","Chartered Insurance Institute (UK), online exams","3–6 months · ≈£300–500","For London-market broker roles (Gallagher, Aon, WTW, Lockton).","https://www.cii.co.uk/qualifications/certificate-in-insurance-qualification/"],
+ ["3 · Useful","AHM 250 – Healthcare Management (US)","AHIP","6–8 weeks · ≈$200","Needed for many remote US healthcare-claims roles (Cognizant, Optum, EXL).","https://www.ahip.org/courses/ahm-250"],
+ ["4 · Optional","CPC – Certified Professional Coder","AAPC","4–6 months · ≈₹35,000–60,000 incl. exam","Medical coding has the most fully-WFH jobs in India; a pivot option.","https://www.aapc.com/certifications/cpc"],
+ ["4 · Optional","Google Data Analytics Professional Certificate","Coursera (financial aid available)","~3 months part-time","Analyst roles in claims analytics.","https://www.coursera.org/professional-certificates/google-data-analytics"],
+ ["4 · Optional","Guidewire ClaimCenter fundamentals","Guidewire Education (usually via employer)","—","Many insurers' claims system; list as 'familiar' only after training.","https://www.guidewire.com/education"]
+];
+$("#kTable tbody").innerHTML=CR.map(c=>`<tr><td><b>${c[0]}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td><a href="${c[5]}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join("");
+
+/* ---------- emails ---------- */
+const SIG=`Regards,
+{YOUR NAME}
+Claims Specialist | {X}+ years | {NOTICE PERIOD}
+{PHONE} | {EMAIL}
+{CITY}`;
+const D=[
+ {n:"1 · Cold email to HR / recruitment team",s:"Application – Claims Specialist | {X}+ Yrs Insurance Claims | Immediate Joiner | Mumbai / Remote",b:`Dear Hiring Team,
+
+I am writing to apply for claims roles (Claims Specialist / Claims Analyst / Claims Quality) at {COMPANY}.
+
+I bring over 5 years of insurance claims experience with {PREVIOUS EMPLOYER}, where I was last designated {LAST TITLE} ({FROM} – {TO}). My work covered:
+• End-to-end claims handling: policy coverage review, documentation checks and timely resolution
+• Accurate FNOL capture and processing within SLA
+• Quality audits for team members against SOPs and service levels
+• Onboarding, training and mentoring new joiners
+• Operational, quality and performance reporting for stakeholders
+• Daily coordination with clients, insurers and brokers
+
+I can join {NOTICE PERIOD} and am open to remote, hybrid or Mumbai-based roles. My resume is attached for your review.
+
+I would welcome the chance to discuss how I can contribute to your claims team.
+
+${SIG}`},
+ {n:"2 · Applying to a specific posting",s:"Application for {ROLE} – {YOUR NAME} | {X}+ Yrs Claims | Immediate Joiner",b:`Dear {NAME / Hiring Manager},
+
+I came across the {ROLE} opening at {COMPANY} and would like to apply. My resume is attached.
+
+Why I am a good fit:
+• {X}+ years handling insurance claims at {PREVIOUS EMPLOYER} ({LAST TITLE}): coverage review, documentation, FNOL and resolution within SLA
+• Conducted quality audits for team members and shared best practices that improved consistency
+• Mentored new joiners and prepared operational and quality reports for stakeholders
+• Comfortable working with insurers, brokers and international clients
+
+I can join {NOTICE PERIOD} and am happy to work remote, hybrid or from your Mumbai office.
+
+Thank you for your time. I look forward to hearing from you.
+
+${SIG}`},
+ {n:"3 · Referral request (LinkedIn message / ex-colleague)",s:"Referral request – {ROLE} at {COMPANY}",b:`Hi {NAME},
+
+Hope you are doing well! I recently moved on from {PREVIOUS EMPLOYER} after {X}+ years in claims and am now looking for my next role.
+
+I saw an opening for {ROLE} at {COMPANY} (Job ID: {JOB ID}) that matches my experience in claims handling, FNOL, quality audits and mentoring. Would you be comfortable referring me? I have attached my resume and can share anything else you need.
+
+I can join {NOTICE PERIOD}. Thank you so much!
+
+Best,
+{YOUR NAME}`},
+ {n:"4 · Follow-up after 7 days",s:"Follow-up: Application for {ROLE} – {YOUR NAME}",b:`Dear {NAME / Hiring Team},
+
+I applied for the {ROLE} position on {DATE} and wanted to follow up on my application.
+
+I remain very interested in the role and can join immediately. I have re-attached my resume for convenience and would be glad to provide any further information.
+
+Thank you for your consideration.
+
+${SIG}`},
+ {n:"5 · To a placement consultant / recruiter",s:"Claims Specialist ({X}+ yrs, {PREVIOUS EMPLOYER}) – Open to Remote/Hybrid roles | Immediate Joiner",b:`Dear {NAME},
+
+I am a Claims Specialist with {X}+ years at {PREVIOUS EMPLOYER} and am looking for claims, claims-quality or insurance-operations roles.
+
+• Preferred: Work from home / hybrid; open to Mumbai office roles
+• Notice period: {NOTICE PERIOD}
+• Current CTC: {CURRENT CTC incl. bonus} | Expected: {EXPECTED CTC}, negotiable
+
+Please keep me in mind for suitable openings with your clients. My resume is attached.
+
+${SIG}`}
+];
+const EM=[
+ ["Medi Assist (incl. Paramount TPA)","talent@mediassist.in","Medi Assist careers page","1"],
+ ["Paramount Health Services TPA","recruit.phs@paramounttpa.com","Indeed job post (verify on site)","1"],
+ ["Health Insurance TPA of India","careers@hitpa.co.in","HITPA careers PDF; subject: 'Application for the post of [Position No.]'","2"],
+ ["Ericson Insurance TPA (Chembur)","recruitment@ericsontpa.com","Ericson TPA careers page","1"],
+ ["HealthIndia Insurance TPA","pims.recruitment@healthindiatpa.com","Company LinkedIn page","1"],
+ ["HealthIndia Insurance TPA (Mumbai exec. role)","pratiksha.parulekar@healthindiatpa.com","Recent job post","2"],
+ ["Policybazaar","careers@policybazaar.com","Policybazaar careers page (older page)","1"],
+ ["Policybazaar (HR)","hr@policybazaar.com","Policybazaar careers page (older page)","1"],
+ ["Gallagher · Aon · WTW · Marsh · Allianz · Chubb","Portal only (no public CV email)","Apply via careers site + referral note","3"],
+ ["Placement consultants (Michael Page, Randstad, ABC Consultants, TeamLease)","Use the 'Contact consultant' on their job post","Insurance-ops desks","5"]
+];
+function fill(t,co){return t.replaceAll("{COMPANY}",co||"{COMPANY}")}
+$("#eTable tbody").innerHTML=EM.map(e=>{const d=D[+e[3]-1],isMail=e[1].includes("@")&&!e[1].includes(" ");
+ const co=e[0].split(" (")[0];
+ const href=isMail?`mailto:${e[1]}?subject=${encodeURIComponent(fill(d.s,co))}&body=${encodeURIComponent(fill(d.b,co))}`:"";
+ return `<tr><td><b>${esc(e[0])}</b></td><td>${isMail?`<code>${esc(e[1])}</code>`:esc(e[1])}</td><td class="small">${esc(e[2])}</td><td>Draft ${e[3]}</td><td>${isMail?`<a class="btn" href="${href}">Open in mail</a>`:""}</td></tr>`}).join("");
+$("#drafts").innerHTML=D.map((d,i)=>`<details ${i===0?"open":""}><summary>${esc(d.n)}</summary><p><b>Subject:</b> ${esc(d.s)}</p><pre class="mail" id="d${i}">${esc(d.b)}</pre><button class="btn g" onclick="copyDraft(${i},this)">Copy subject + body</button> <span class="small">Replace the {CURLY} placeholders before sending. Attach the resume PDF.</span></details>`).join("");
+
+function copyDraft(i,btn){navigator.clipboard.writeText("Subject: "+D[i].s+"\n\n"+D[i].b).then(()=>btn.textContent="Copied ✓")}
+/* ---------- tracker ---------- */
+const KEY="claims_jobhunt_tracker_v1";const LS={get(){try{return localStorage.getItem(KEY)}catch(e){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};let T=JSON.parse(LS.get()||"[]");
+const ST=["Applied","Screening call","Interview","Offer","Rejected","No response"];
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function renderT(){LS.set(JSON.stringify(T));const today=new Date().toISOString().slice(0,10);
+ $("#tTable tbody").innerHTML=T.length?T.map((r,i)=>{const due=addDays(r.d,7),late=due<=today&&["Applied","No response"].includes(r.s);
+ return `<tr><td>${r.d}</td><td>${r.l?`<a href="${esc(r.l)}" target="_blank" rel="noopener">${esc(r.c)}</a>`:esc(r.c)}</td><td>${esc(r.r)}</td><td>${modeTag(r.m)}</td><td><select onchange="T[${i}].s=this.value;renderT()">${ST.map(s=>`<option ${s===r.s?"selected":""}>${s}</option>`).join("")}</select></td><td>${late?`<span class="tag us">Follow up: ${due}</span>`:due}</td><td><button class="btn g" onclick="T.splice(${i},1);renderT()">✕</button></td></tr>`}).join(""):`<tr><td colspan="7" class="small">No applications yet. Add the first one above.</td></tr>`}
+$("#tAdd").onclick=()=>{if(!$("#tCo").value)return;T.unshift({d:new Date().toISOString().slice(0,10),c:$("#tCo").value,r:$("#tRole").value,m:$("#tMode").value,l:$("#tLink").value,s:"Applied"});["#tCo","#tRole","#tLink"].forEach(s=>$(s).value="");renderT()};
+$("#tCsv").onclick=()=>{const csv="Date,Company,Role,Mode,Status,Link\n"+T.map(r=>[r.d,r.c,r.r,r.m,r.s,r.l].map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="applications.csv";a.click()};
+renderT();
+</script>
+</body>
+</html>
