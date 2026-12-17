@@ -1,0 +1,48 @@
+{
+ "updated": "2026-12-17T15:16+00:00",
+ "counts": {
+  "Himalayas": 14,
+  "Remotive": 0,
+  "Adzuna": 0,
+  "Jooble": 0
+ },
+ "total": 4,
+ "jobs": [
+  {
+   "title": "Insurance Claims Expert, Liability and Property",
+   "company": "micro1",
+   "location": "Remote – Worldwide",
+   "mode": "Remote",
+   "posted": "2026-12-10",
+   "url": "https://himalayas.app/companies/micro1/jobs/insurance-claims-expert-liability-and-property?utm_source=api",
+   "source": "Himalayas"
+  },
+  {
+   "title": "Business Analyst III Claims, DRG",
+   "company": "Centene Corporation",
+   "location": "Remote – India",
+   "mode": "Remote",
+   "posted": "2026-12-09",
+   "url": "https://himalayas.app/companies/centene-corporation/jobs/business-analyst-iii-claims-drg?utm_source=api",
+   "source": "Himalayas"
+  },
+  {
+   "title": "Freight Damage Claims Examiner",
+   "company": "micro1",
+   "location": "Remote – Worldwide",
+   "mode": "Remote",
+   "posted": "2026-12-03",
+   "url": "https://himalayas.app/companies/micro1/jobs/freight-damage-claims-examiner?utm_source=api",
+   "source": "Himalayas"
+  },
+  {
+   "title": "Parcel Delivery Claims Specialist",
+   "company": "micro1",
+   "location": "Remote – Worldwide",
+   "mode": "Remote",
+   "posted": "2026-12-02",
+   "url": "https://himalayas.app/companies/micro1/jobs/parcel-delivery-claims-specialist?utm_source=api",
+   "source": "Himalayas"
+  }
+ ]
+}
